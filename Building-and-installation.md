@@ -1,0 +1,49 @@
+## Thanks for using EASEA.
+
+### Easea can be build using two method.
+
+1) By GNU Makefile:
+```
+$ make
+$ . install.sh [local]
+```
+
+2) By CMake:
+```
+$ cmake .
+$ make
+$ . install.sh [local]
+```
+"." is equivalent to "source".
+
+Easea can either be installed locally without special permission or in /usr/local/ with root permissions.
+
+### Usage
+Once installed, one can test its installation by compiling easea test programs
+in examples/ :
+```
+$ cd example/weierstrass
+$ easea weierstrass.ez
+$ make
+$ ./weierstrass
+```
+
+To print all options available type:
+```
+$ ./weierstrass --help
+```
+
+To test the CUDA version <br>
+(Need the CUDA developper kit found at https://developer.nvidia.com/cuda-downloads ):
+```
+$ easea -cuda weierstrass.ez
+$ ./weierstrass
+```
+### Documentation
+For additional help and documentation about the EASEA platform, please refers to the main wiki <br>
+http://easea.unistra.fr/
+
+To get the latest version of EASEA, git clone this repository or the sourceforge one : <br>
+git clone git://git.code.sf.net/p/easea/code easea-code
+
+That's all !
