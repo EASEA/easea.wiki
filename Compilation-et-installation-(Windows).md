@@ -17,6 +17,7 @@ Pendant l'installation choisissez les packages additionels suivant:
 * mingw32-make
 * mingw32-flex
 * mingw32-bison
+* mingw32-pthreads-w32
 * msys-base
 
 
