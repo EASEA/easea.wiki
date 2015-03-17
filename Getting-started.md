@@ -90,6 +90,7 @@ GenomeClass {
 \end
 ```
 
+```cpp
 ## Build and run parameter
 ### To add makefile instruction:
 ```cpp
