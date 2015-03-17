@@ -11,13 +11,18 @@ This is the section where the user will be able to declare:
 The GenomeClass field has to be present and ideally not empty. All the variables defined in this field (the genome) will be accessible in several other fields using the 'Genome' variable. Other "hidden" variables can be accessed such as:
 
    * The fitness (variable: fitness. Ex: Genome.fitness)
-
+   WARNING ! Thoses not C++ class, rather C structs so don't define variable and methods in them. 
 ```cpp
 \User classes :
-GenomeClass { 
-  float x[SIZE];
-  float sigma[SIZE]; // auto-adaptative mutation parameter
-}
+  foo { 
+    time_t timestamp;
+  }
+
+  GenomeClass { 
+    float x[SIZE];
+    int serial;
+    foo bar;
+  }
 \end
 ```
 
@@ -25,7 +30,8 @@ GenomeClass {
 Uses the Genome EASEA variable to access the individual's genome. 
 ```cpp
 \GenomeClass::initialiser : // "initializer" is also accepted
-  // the genome to initialise is known as "Genome"
+  Genome.serial = rand() % 100;
+  Genome.bar.timestamp = time();
 \end
 ```
 
@@ -33,12 +39,18 @@ Uses the Genome EASEA variable to access the individual's genome.
 
 Binary crossover that results in the production of a single child.
 The child is initialized by cloning the first parent.
-Uses parent1 and parent 2 EASEA variables to access the parents genome.
+Uses parent1 and parent2 EASEA variables to access the parents genome.
 Uses the child EASEA variable to access the child's genome. 
 
 ```cpp
-\GenomeClass::crossover : 
-  // must create "child" out of "parent1" and "parent2"
+\GenomeClass::crossover :
+
+  child.bar.timestamp = time();
+  
+  if(parent1.serial > parent2.serial)
+    child.serial = parent1.serial;
+  else
+    child.serial = parent2.serial;
 \end
 ```
 
@@ -50,9 +62,12 @@ Must return the fitness, as a float, of the individual.
 Uses the Genome defined variable to access the individual's genome.
 
 ```cpp
-\GenomeClass::evaluator : // Returns the score as a real value
-  // uses Genome to evaluate the quality of the individual
-  return 0.0;
+/* Returns the score as a real value
+ * uses Genome to evaluate the quality of the individual
+ */
+\GenomeClass::evaluator :   
+  float score = (float) Genome.serial;
+  return scrore;
 \end
 ```
 
@@ -70,6 +85,7 @@ Uses the Genome variable to access the individual's genome.
 Uses the Genome variable to access the individual's genome.
 ```cpp
 \GenomeClass::display:
+  cout << Genome.serial << endl;
 \end
 ```
 ##Misc
@@ -79,6 +95,7 @@ Uses the Genome variable to access the individual's genome.
 This is the section where the user can declare some global variables and some global function. 
 ```cpp
 \User declarations : // This section is copied on top of the output file
+  #include time.h
 \end
 ```
 
@@ -87,47 +104,66 @@ This is the section where the user can declare the different functions he will n
 \User functions:
 \end
 ```
+
 ###Trigger
 
+This function will be called at the start of the algorithm before the parent initialization. 
 ```cpp
 \Before everything else function:
-//cout<<"Before everything else function called "<<endl;
+  cout<<"Before everything else function called "<<endl;
 \end
 ```
-
+This function will be called once the last generation has finished.
+The population can be accessed. 
 ```cpp
 \After everything else function:
-//cout << "After everything else function called" << endl;
+  cout << "After everything else function called" << endl;
 \end
 ```
 
+This function will be called every generation before the reproduction phase.
+The population can be accessed. 
 ```cpp
 \At the beginning of each generation function:
-//cout << "At the beginning of each generation function called" << endl;
+  cout << "At the beginning of each generation function called" << endl;
 \end
 ```
 
+This function will be called at every generation after the printing of generation statistics.
+The population can be accessed. 
 ```cpp
 \At the end of each generation function:
-//cout << "At the end of each generation function called" << endl;
+   cout << "At the end of each generation function called" << endl;
 \end
 ```
+
+Those functions will be called at every generation before/after performing the different population reductions.
+The parent population AND the offspring population can be accessed (merged into a single population). 
 
 ```cpp
 \At each generation before reduce function:
-//cout << "At each generation before replacement function called" << endl;
+  cout << "At each generation before replacement function called" << endl;
 \end
 ```
 
 ## Build and run parameter
 ### To add makefile instruction:
+
+This section allows the user to add some flags to the compiler typically to include some custom libraries.
+Two flags of the Makefile are accessible to the user in this section:
+
+  * CPPFLAGS
+  * LDFLAGS
+
 ```cpp
 \User Makefile options: 
+  CPPLAGS += -llibrary
+  LDFLAGS += -I/path/to/include
 \end
 ```
 
-```cpp
 ### Genetic engine variable 
+```cpp
 \Default run parameters :                // Please let the parameters appear in this order
   Number of generations : 100            // NB_GEN
   Time limit: 0                          // In seconds, 0 to deactivate
@@ -164,6 +200,6 @@ This is the section where the user can declare the different functions he will n
 ## CUDA specific
 ```cpp
 \User CUDA:
-//Transfert some variables to GPU here (cudaMalloc, MemCpy)
+  //Transfert some variables to GPU here (cudaMalloc, MemCpy)
 \end
 ```
