@@ -85,6 +85,7 @@ GenomeClass {
 \end
 ```
 
+```cpp
 \At each generation before reduce function:
 //cout << "At each generation before replacement function called" << endl;
 \end
