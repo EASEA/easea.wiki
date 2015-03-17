@@ -3,6 +3,15 @@ Here is the detailed explanation of the differents section of an .ez file.
 ##Essential section
 
 ###Genome description
+This is the section where the user will be able to declare:
+
+   * The genome of the individuals trough the GenomeClass class
+   * Different classes that will be needed.
+
+The GenomeClass field has to be present and ideally not empty. All the variables defined in this field (the genome) will be accessible in several other fields using the 'Genome' variable. Other "hidden" variables can be accessed such as:
+
+   * The fitness (variable: fitness. Ex: Genome.fitness)
+
 ```cpp
 \User classes :
 GenomeClass { 
@@ -13,6 +22,7 @@ GenomeClass {
 ```
 
 ###Initialisation
+Uses the Genome EASEA variable to access the individual's genome. 
 ```cpp
 \GenomeClass::initialiser : // "initializer" is also accepted
   // the genome to initialise is known as "Genome"
@@ -20,6 +30,12 @@ GenomeClass {
 ```
 
 ###Crossover
+
+Binary crossover that results in the production of a single child.
+The child is initialized by cloning the first parent.
+Uses parent1 and parent 2 EASEA variables to access the parents genome.
+Uses the child EASEA variable to access the child's genome. 
+
 ```cpp
 \GenomeClass::crossover : 
   // must create "child" out of "parent1" and "parent2"
@@ -27,6 +43,12 @@ GenomeClass {
 ```
 
 ###Evaluation
+
+The evaluation function is expected to be autonomous and independent from the rest of the code, for correct parallelization.
+
+Must return the fitness, as a float, of the individual.
+Uses the Genome defined variable to access the individual's genome.
+
 ```cpp
 \GenomeClass::evaluator : // Returns the score as a real value
   // uses Genome to evaluate the quality of the individual
@@ -35,6 +57,9 @@ GenomeClass {
 ```
 
 ###Mutation
+Must return the number, as an int, of mutations.
+Uses the Genome variable to access the individual's genome. 
+
 ```cpp
 \GenomeClass::mutator : // Must return the number of mutations
   // must mutate "Genome"
@@ -42,6 +67,7 @@ GenomeClass {
 \end
 ```
 ###Display and output
+Uses the Genome variable to access the individual's genome.
 ```cpp
 \GenomeClass::display:
 \end
@@ -50,11 +76,13 @@ GenomeClass {
 
 ### To add functions, variable declaration and macros outside of EASEA's sections
 
+This is the section where the user can declare some global variables and some global function. 
 ```cpp
 \User declarations : // This section is copied on top of the output file
 \end
 ```
 
+This is the section where the user can declare the different functions he will need. 
 ```cpp
 \User functions:
 \end
