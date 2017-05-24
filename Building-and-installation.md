@@ -1,6 +1,6 @@
 ## Thanks for using EASEA.
 
-###Requirement
+### Requirement
 EASEA required you to have flex and bison installed:
 ```
 $ sudo apt-get install flex bison 
