@@ -36,7 +36,7 @@ Easea can either be installed locally without special permission or in /usr/loca
 Once installed, one can test its installation by compiling easea test programs
 in examples/ :
 ```
-$ cd example/weierstrass
+$ cd examples/weierstrass
 $ easea weierstrass.ez
 $ make
 $ ./weierstrass
