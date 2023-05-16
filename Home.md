@@ -1,4 +1,4 @@
-[Currently under update]
+**_[Currently under update]_**
 
 Welcome to the EASEA wiki!
 
