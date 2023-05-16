@@ -1,17 +1,15 @@
-# Generated program command line options
-
 All command line options follow the usual standards of such options. For boolean options (flags), if the default value is _true_, setting the flag will set the option to _false_ and reciprocally. A value can be forced by specifying the boolean value which is expected by using the syntax `--flag=true` or `--flag false`. Some options require a following argument of a certain type, these options should be used like this : `--opt 15.0` or `--opt=yes`. If the program can't parse the command line options provided it will display an error message.
 
 
 The following options are available when running a generated program :
 
-### Help
+## Help
 
 * `--help` : show all available options
 
-### Algorithm parameters
+## Algorithm parameters
 
-#### Main parameters
+### Main parameters
 
 * `--popSize INT` : set the population size to N individuals.
 * `--nbOffspring INT` : set the offspring population size.
@@ -24,11 +22,11 @@ The following options are available when running a generated program :
 * `--selectionOperator STRING` : _Selection operator_ footnote:selop[Selection operators are described here : link:Selection-operators[Wiki: selection operators]] to be used for crossovers. Available operators are : `Tournament`, `Random`, `Deterministic`, `Roulette`.
 * `--selectionPressure FLOAT` : Parameter used for the _selection operator_  footnote:selop[] set with `--selectionOperator`.
 
-#### Stopping criterions
+### Stopping criterions
 
 * `--timeLimit INT` : Maximum number of **seconds** to execute the program for in stopping criterion. `0` means unlimited.
 
-#### Fine reduction control
+### Fine reduction control
 
 * `--reduceParentsOperator STRING` : _Selection operator_ footnote:selop[] used for reducing parent population. Available operators are the same as `--selectionOperator`.
 * `--reduceOffspringOperator STRING` : _Selection operator_ footnote:selop[] used for reducing offspring population. Available operators are the same as `--selectionOperator`.
@@ -37,16 +35,16 @@ The following options are available when running a generated program :
 * `--reduceOffspringPressure FLOAT` : Parameter used for the _selection operator_  footnote:selop[] set with `--reduceOffspringOperator`.
 * `--reduceFinalPressure FLOAT` : Parameter used for the _selection operator_  footnote:selop[] set with `--reduceFinalOperator`.
 
-#### Stochastic evaluations
+### Stochastic evaluations
 
 * `--alwaysEvaluate` : _Flag_ used for stochastic evaluations, do not use previously calculated fitness for identical individuals.
 
-#### Miscellaneous
+### Miscellaneous
 
 * `--optimiseIterations INT` : Number of optimisations iterations to perform.
 * `--baldwinism` Flag to use the link:https://en.wikipedia.org/wiki/Baldwin_effect[Baldwin effect]. Mostly without effect as of now.
 
-### Island model
+## Island model
 
 More informations on the island model are available on this dedicated page : link:Island-model[Wiki: Island model].
 
@@ -56,13 +54,13 @@ More informations on the island model are available on this dedicated page : lin
 * `--serverPort INT` : UDP port this program will listen for sent individuals on.
 * `--reevaluateImmigrants` : Flag to set for forcing received individuals to be reevaluated.
 
-### Performance & Parallelism
+## Performance & Parallelism
 
 * `--nbCPUThreads INT` : Number of threads used. (Default: 1)
 * `--fstgpu INT` : ID of the first GPU to use for computation. 
 * `--lstgpu INT` : ID of the first GPU NOT used for computation. 
 
-### Report and logging
+## Report and logging
 
 **_Note:_** Some of these options take an integer `0`/`1` as a parameter because they override .ez parameters.
 
@@ -75,7 +73,7 @@ More informations on the island model are available on this dedicated page : lin
 * `--generatePlotScript INT` : Use `0` to disable .plot file export of stats and `1` to force it.
 * `--generateRScript INT` : Use `0` to disable .R file export of stats and `1` to force it.
 
-### Save and load from save
+## Save and load from save
 
 **_Note:_** Some of these options take an integer `0`/`1` as a parameter because they override .ez parameters.
 
@@ -84,6 +82,6 @@ More informations on the island model are available on this dedicated page : lin
 * `--outputFile PATH` : Path to the save file. (default: program.pop)
 * `--inputFile PATH` : Path to the save file to load from. (default: program.pop)
 
-### Communication with user defined functions
+## Communication with user defined functions
 
 * `--uN STRING` : with N = 1,2,3,4,5. Forward argument to user programfootnote::[These arguments are available using `setVariable("uN", "default value if arguments wasn't provided.")`.
