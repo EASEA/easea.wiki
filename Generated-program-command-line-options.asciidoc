@@ -12,7 +12,7 @@ The following options are available when running a generated program :
 ### Main parameters
 
 * `--popSize INT` : set the population size to N individuals.
-* `--nbOffspring INT` : set the offspring population size.
+* `--nbOffspring REAL` : set the offspring population size. If > 0 and < 1 it is a proportion of the parent population.
 * `--nbGen INT` : Maximum number of generations used in stopping criterion.
 * `--seed INT` : Random seed used for reproducibilityfootnote:[Results are not perfectly reproducible if parallelism (2+ threads or GPU) is used].
 * `--survivingParents FLOAT` : Proportion of surviving parents.
