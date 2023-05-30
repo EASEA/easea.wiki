@@ -79,8 +79,8 @@ More informations on the island model are available on this dedicated page : lin
 
 * `--savePopulation INT` : Save final population a file defined with `--outputFile`.
 * `--startFromFile INT` : Load final population from file defined with `--inputFile`.
-* `--outputFile PATH` : Path to the save file. (default: program.pop)
-* `--inputFile PATH` : Path to the save file to load from. (default: program.pop)
+* `--outputFile PATH` : Path to the save file **WITHOUT EXTENSION**. (default: program)
+* `--inputFile PATH` : Path to the save file to load from **WITH EXTENSION**. (default: program.pop)
 
 ## Communication with user defined functions
 
