@@ -65,6 +65,7 @@ More informations on the island model are available on this dedicated page : lin
 **_Note:_** Some of these options take an integer `0`/`1` as a parameter because they override .ez parameters.
 
 * `--noLogFile` : Flag to turn off .log file output.
+* `--silentNetwork` : Don't print information on network related tasks.
 * `--printInitialPopulation` : Flag to Print all of the initial population.
 * `--printFinalPopulation` : Flag to print all of the final population.
 * `--printStats INT` : Use `0` to disable stats printing and `1` to force it.
