@@ -1,4 +1,4 @@
-All command line options follow the usual standards of such options. For boolean options (flags), if the default value is _true_, setting the flag will set the option to _false_ and reciprocally. A value can be forced by specifying the boolean value which is expected by using the syntax `--flag=true` or `--flag false`. Some options require a following argument of a certain type, these options should be used like this : `--opt 15.0` or `--opt=yes`. If the program can't parse the command line options provided it will display an error message.
+All command line options follow the usual standards of such options. For boolean options (flags), if the default value is _true_, setting the flag will set the option to _false_ and reciprocally. A value can be forced by specifying the boolean value which is expected by using the syntax `--flag=true` or `--flag=1`. Some options require a following argument of a certain type, these options should be used like this : `--opt 15.0` or `--opt=yes`. If the program can't parse the command line options provided it will display an error message.
 
 
 The following options are available when running a generated program :
