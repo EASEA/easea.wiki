@@ -68,18 +68,18 @@ More informations on the island model are available on this dedicated page : lin
 * `--silentNetwork` : Don't print information on network related tasks.
 * `--printInitialPopulation` : Flag to Print all of the initial population.
 * `--printFinalPopulation` : Flag to print all of the final population.
-* `--printStats INT` : Use `0` to disable stats printing and `1` to force it.
-* `--plotStats INT` : Use `0` to disable stats plotting and `1` to force it.
-* `--generateCSVFile INT` : Use `0` to disable stats export to a CSV file and `1` to force it.
-* `--generatePlotScript INT` : Use `0` to disable .plot file export of stats and `1` to force it.
-* `--generateRScript INT` : Use `0` to disable .R file export of stats and `1` to force it.
+* `--printStats` : Flag to enable stats printing.
+* `--plotStats` : Flag to enable 2D live plot.
+* `--generateCSVFile` : Flag to enable export of stats export to a CSV file.
+* `--generatePlotScript` : Flag to enable .plot file export of stats.
+* `--generateRScript` : Flag to enable generation of .R file containing stats.
 
 ## Save and load from save
 
 **_Note:_** Some of these options take an integer `0`/`1` as a parameter because they override .ez parameters.
 
-* `--savePopulation INT` : Save final population a file defined with `--outputFile`.
-* `--startFromFile INT` : Load final population from file defined with `--inputFile`.
+* `--savePopulation` : Flag used to require saving of final population a file defined with `--outputFile`.
+* `--startFromFile` : Flag used to load start population from file defined with `--inputFile`.
 * `--outputFile PATH` : Path to the save file **WITHOUT EXTENSION**. (default: program)
 * `--inputFile PATH` : Path to the save file to load from **WITH EXTENSION**. (default: program.pop)
 
